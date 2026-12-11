@@ -41,11 +41,11 @@ Corollaries:
 Prebuilt wheels follow the supported Python × platform matrix and evolve
 with it:
 
-- Python: 3.10, 3.11, 3.12, 3.13
+- Python: 3.11, 3.12, 3.13
 - Platforms: linux x86_64 (`ubuntu-latest`), linux aarch64
   (`ubuntu-24.04-arm`), darwin arm64 (`macos-latest`)
 
-= 12 wheels per release, all built against `mujoco==3.11.0` with
+= 9 wheels per release, all built against `mujoco==3.11.0` with
 `--no-build-isolation`, smoke-tested in CI before upload. Windows wheels are
 out of scope; Windows users install the sdist, which is exercised on
 `windows-latest` in the sdist test matrix.

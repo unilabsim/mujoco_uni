@@ -255,9 +255,9 @@ Returned model views remain valid only while the pool is alive.
 
 ## Installation
 
-MuJoCoUni is published as `mujoco-uni-runtime`. The default install path is a
-**prebuilt wheel** bound to the default MuJoCo version (`3.11.0`), published
-for linux x86_64 / aarch64 and macOS arm64 × Python 3.10–3.13:
+MuJoCoUni is published as `mujoco-uni-runtime` and requires Python `>=3.11,<3.14`.
+The default install path is a **prebuilt wheel** bound to the default MuJoCo
+version (`3.11.0`), published for linux x86_64 / aarch64 and macOS arm64 × Python 3.11–3.13:
 
 ```bash
 pip install "mujoco==3.11.0" mujoco-uni-runtime
