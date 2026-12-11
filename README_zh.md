@@ -221,7 +221,7 @@ kd
 
 ## 安装
 
-MuJoCoUni 以 `mujoco-uni-runtime` 之名发布。默认安装路径是绑定默认 MuJoCo 版本（`3.11.0`）的**预编译 wheel**，覆盖 linux x86_64 / aarch64 与 macOS arm64 × Python 3.10–3.13：
+MuJoCoUni 以 `mujoco-uni-runtime` 之名发布，要求 Python `>=3.11,<3.14`。默认安装路径是绑定默认 MuJoCo 版本（`3.11.0`）的**预编译 wheel**，覆盖 linux x86_64 / aarch64 与 macOS arm64 × Python 3.11–3.13：
 
 ```bash
 pip install "mujoco==3.11.0" mujoco-uni-runtime

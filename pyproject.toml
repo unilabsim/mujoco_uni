@@ -13,7 +13,7 @@ name = "mujoco-uni-runtime"
 version = "0.5.0"
 description = "Standalone MuJoCoUni batched executor layer"
 readme = "README.md"
-requires-python = ">=3.10,<3.14"
+requires-python = ">=3.11,<3.14"
 license = { text = "Apache-2.0" }
 dependencies = [
     "mujoco>=3.5,<3.12",
@@ -38,7 +38,7 @@ dev = ["pytest", "ruff"]
 
 [tool.ruff]
 line-length = 100
-target-version = "py310"
+target-version = "py311"
 src = ["src", "tests"]
 
 [tool.ruff.lint]

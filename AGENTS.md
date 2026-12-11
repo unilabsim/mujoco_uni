@@ -155,13 +155,13 @@ Critical build facts:
 
 ## Code Style Guidelines
 
-- **Ruff** (`pyproject.toml`): `line-length = 100`, `target-version = "py310"`,
+- **Ruff** (`pyproject.toml`): `line-length = 100`, `target-version = "py311"`,
   `src = ["src", "tests"]`, lint rules `E, F, I, N, W`; ignored: `E501`, `N806`,
   `E402`, `N801`, `N802`, `N803`. `E402` is ignored deliberately: modules must import
   in a specific order (compatibility checks before importing the native extension).
 - Indentation is **not uniform**: `src/mujoco_uni/runtime/batch.py` uses **2-space**
   indentation; all other Python files use 4 spaces. Match the surrounding file.
-- Python requires `>=3.10,<3.14`; code uses `from __future__ import annotations`
+- Python requires `>=3.11,<3.14`; code uses `from __future__ import annotations`
   and modern typing (`str | None`, `tuple[...]`).
 - Public API stability matters: UniLab imports `from mujoco_uni.batch_env import
   BatchEnvPool, SUPPORTED_FIELDS`. Keep that path and its exported symbols stable.
@@ -263,14 +263,14 @@ gh run list --status=failure
   dispatch (with a `mujoco_version` input for the sdist matrix, default `3.11.0`).
 - Pipeline, sdist job: builds the sdist with `uv build --sdist`, installs it with
   `--no-build-isolation --no-binary`, and runs `python -m pytest tests/ -q` on a matrix
-  of ubuntu (x64/arm), macOS, and Windows with Python 3.10 and 3.13.
+  of ubuntu (x64/arm), macOS, and Windows with Python 3.11 and 3.13.
 - Pipeline, wheel job: builds prebuilt wheels against `mujoco==3.11.0`
   (`WHEEL_MUJOCO_VERSION`, `uv build --wheel --no-build-isolation`, linux wheels
   retagged manylinux via `auditwheel --exclude libmujoco.so.3.11.0`) on
-  linux x86_64 / linux aarch64 / darwin arm64 × Python 3.10–3.13 (12 wheels),
+  linux x86_64 / linux aarch64 / darwin arm64 × Python 3.11–3.13 (9 wheels),
   smoke-testing each wheel in a fresh environment. Windows wheels are out of
   scope; the sdist path covers Windows (`windows-latest` in the sdist matrix).
 - Publish (tag pushes only; dispatch is build/verify only): uploads the sdist
-  plus all 12 wheels to PyPI via trusted publishing (`environment: pypi`,
+  plus all 9 wheels to PyPI via trusted publishing (`environment: pypi`,
   `skip-existing: true`). See `docs/release-coordination.md` for the
   coordination rules this implements.
